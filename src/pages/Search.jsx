@@ -21,21 +21,28 @@ const Search = ({ songs, onSelectSong }) => {
 
       {filteredSongs.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredSongs.map((song, index) => (
-            <div
-              key={index}
-              onClick={() => onSelectSong(index)}
-              className="cursor-pointer bg-gray-800 hover:bg-gray-700 p-4 rounded transition-all"
-            >
-              <img
-                src={song.thumbnail}
-                alt={song.title}
-                className="w-full h-40 object-cover rounded mb-2"
-              />
-              <h3 className="font-bold">{song.title}</h3>
-              <p className="text-sm text-gray-400">{song.artist}</p>
-            </div>
-          ))}
+          {filteredSongs.map((song, index) => {
+            // Find the actual index of this song in the full list
+            const realIndex = songs.findIndex(
+              (s) => s.title === song.title && s.artist === song.artist
+            );
+
+            return (
+              <div
+                key={index}
+                onClick={() => onSelectSong(realIndex)}
+                className="cursor-pointer bg-gray-800 hover:bg-gray-700 p-4 rounded transition-all"
+              >
+                <img
+                  src={song.thumbnail}
+                  alt={song.title}
+                  className="w-full h-40 object-cover rounded mb-2"
+                />
+                <h3 className="font-bold">{song.title}</h3>
+                <p className="text-sm text-gray-400">{song.artist}</p>
+              </div>
+            );
+          })}
         </div>
       ) : (
         <p className="text-gray-400">No songs found for "{query}"</p>
@@ -45,6 +52,7 @@ const Search = ({ songs, onSelectSong }) => {
 };
 
 export default Search;
+
 
 
 
